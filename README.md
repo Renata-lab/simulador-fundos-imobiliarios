@@ -1,44 +1,14 @@
 # Simulador de Investimentos em Fundos Imobiliários
 
-## 1. Objetivo da ferramenta
+## 1. As perguntas que a ferramenta responde, e onde aparece cada resposta:
 
-A ferramenta tem como objetivo auxiliar o usuário a estimar seus investimentos mensais em Fundos de Investimento Imobiliário (FIIs), considerando o valor do aporte, o período de investimento e uma taxa de rendimento mensal.
+As perguntas que a ferramenta responde são: quanto um indivíduo deve investir por mês e durante quanto tempo. Considerando essas duas variáveis, estimou-se uma taxa de rendimento mensal, projetando quanto seria o patrimônio acumulado no período e os dividendos mensais. Todas essas respostas estão na tabela Investimento mensal. Sendo as variáveis Aporte e Quantidade de Anos estimadas pelo usuário da planilha e considerando uma taxa de rendimento de 1,08% ao mês. Já as variáveis Patrimônio acumulado e dividendos mensais calculados através de fórmulas.
 
-O simulador permite responder a cinco questões:
+## 2. Como o VF e o PROCV entram nos cálculos:
 
-- Quanto investir mensalmente?
-- Durante quantos anos investir?
-- Qual será o patrimônio acumulado ao final do período?
-- Qual será o valor estimado dos dividendos mensais?
-- Como distribuir o investimento entre os diferentes tipos de FIIs, de acordo com o perfil do investidor?
+A fórmula VF foi utilizada para responder qual seria a patrimônio acumulado num suposto período (em anos), considerando uma taxa de rendimento proposto e o aporte, ou seja, o valor que deveria ser investido.
+O PROCV foi utilizado para simulações que sugerem o valor a ser alocado em diferentes tipos de fundos imobiliários de investimento (FII) de acordo com o perfil do investidor (Agressivo, moderado ou conservador). Em uma planilha adicional, inserimos 6 tipos diferentes de FIIs, combinados com os 3 tipos de perfis de investidores; essa combinação denominamos de Chave”. Na última coluna, acrescentamos os percentuais sugeridos de investimentos para cada chave (Perfil – Tipo de FIIs). A soma dessa distribuição deveria dar 100%. Na planilha principal da simulação, criamos um campo, com os 3 diferentes perfis para seleção em lista suspensa (através do recurso de validação de dados). Montamos uma tabela com os diferentes tipos de FIIs para que a pessoa soubesse quanto deveria investir de acordo com o seu perfil. Essa distribuição, já tinha sido elaborada na planilha adicional. Como vimos, para cada chave (Perfil – Tipo de FIIs) tínhamos um percentual a ser alocado. Através do PROCV, conseguimos fazer a ligação da combinação das duas variáveis (Perfil – Tipo de FIIs) da planilha principal com os percentuais distribuídos nas respectivas chaves. O PROCV buscava na planilha adicional a combinação mencionada na planilha principal e “trazia” seus respectivos valores.
 
-As respostas aparecem na tabela **Investimento mensal**, na planilha principal.
-
-## 2. Utilização das funções VF e PROCV
-
-### Função VF (Valor Futuro)
-
-A função VF foi utilizada para calcular o patrimônio acumulado ao final de determinado período, considerando o aporte mensal e uma taxa de rendimento mensal de 1,08%.
-
-A fórmula utilizada foi:
-
-`=VF(Taxa_rendimento;Qtd_anos*12;Aporte*-1)`
-
-Nessa fórmula:
-
-- **Taxa_rendimento:** taxa de juros mensal considerada na simulação.
-- **Qtd_anos*12:** quantidade total de períodos mensais de investimento.
-- **Aporte*-1:** valor do investimento mensal com sinal negativo, representando a saída de recursos.
-
-O resultado representa o patrimônio acumulado estimado ao final do período.
-
-### Função PROCV
-
-A função PROCV foi utilizada para identificar os percentuais de distribuição dos investimentos de acordo com o perfil do investidor e o tipo de FII.
-
-Foi criada uma tabela auxiliar contendo seis tipos de FIIs e três perfis de investidores: conservador, moderado e agressivo.
-
-Para facilitar a busca, foi criada uma chave composta pela combinação de duas variáveis:
 
 **Perfil + Tipo de FII**
 
